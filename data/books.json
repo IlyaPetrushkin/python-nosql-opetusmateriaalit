@@ -1,0 +1,50 @@
+[
+  {
+    "book_id": "book-001",
+    "title": "Kuun hiljainen planeetta",
+    "author": "A. Esimerkki",
+    "year": 2024,
+    "genres": ["tieteiskirjallisuus", "seikkailu"],
+    "available": true
+  },
+  {
+    "book_id": "book-002",
+    "title": "Vuoroveden kartat",
+    "author": "M. Niemi",
+    "year": 2021,
+    "genres": ["seikkailu", "mysteeri"],
+    "available": true
+  },
+  {
+    "book_id": "book-003",
+    "title": "Talvipuutarha",
+    "author": "S. Laine",
+    "year": 2018,
+    "genres": ["kaunokirjallisuus"],
+    "available": false
+  },
+  {
+    "book_id": "book-004",
+    "title": "Aamun signaali",
+    "author": "M. Niemi",
+    "year": 2023,
+    "genres": ["tieteiskirjallisuus", "mysteeri"],
+    "available": true
+  },
+  {
+    "book_id": "book-005",
+    "title": "Viimeinen hedelmätarha",
+    "author": "R. Virtanen",
+    "year": 2020,
+    "genres": ["kaunokirjallisuus", "seikkailu"],
+    "available": true
+  },
+  {
+    "book_id": "book-006",
+    "title": "Pienet koneet",
+    "author": "A. Esimerkki",
+    "year": 2022,
+    "genres": ["tieteiskirjallisuus"],
+    "available": false
+  }
+]
