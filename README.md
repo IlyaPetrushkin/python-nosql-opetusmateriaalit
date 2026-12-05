@@ -141,18 +141,38 @@ Tilin luomisen jälkeen jatka uuden Atlas-projektin luomiseen.
 
 ### Luo tietokanta ja kokoelma
 
-1. Avaa klusterin **Add Data**- tai **Browse Collections** -toiminto ja valitse tietokannan luonti.
-2. Anna tietokannan nimeksi `nosql_course` ja kokoelman nimeksi `books`.
-3. Voit tuoda esimerkkidatan selaimessa valitsemalla kokoelmasta **Add Data / Import JSON or CSV** ja valitsemalla tiedoston [`data/books.json`](data/books.json). Atlasin valikot voivat muuttua. Jos JSON-taulukon tuonti ei onnistu, ohita selaintuonti: Python-esimerkki lisää aineiston tietokantaan.
+1. Avaa klusterin vasemmasta valikosta **Data Explorer**. Jos klusteri on tyhjä, valitse **Create database**. Älä valitse **Load sample data**: kurssilla käytetään omaa kirja-aineistoa.
+
+   ![Tyhjä Data Explorer, jossa luodaan tietokanta](docs/images/atlas/data-explorer-empty.png)
+
+2. Täytä tietokannan nimeksi `nosql_course` ja kokoelman nimeksi `books`.
+
+   ![Tietokannan ja books-kokoelman nimet luonti-ikkunassa](docs/images/atlas/create-database.png)
+
+3. Jätä **Time-Series** valitsematta. Se on aikasarjoille, kuten aikaleimallisille mittauksille, eikä tavallisille kirjadokumenteille. Jätä myös **Additional preferences** oletusasetuksiin. Valitse sitten **Create Database**.
+4. Luonnin jälkeen vasemmalla pitäisi näkyä klusteri, `nosql_course`-tietokanta ja sen alla `books`-kokoelma. Tyhjä kokoelma on tässä vaiheessa oikein: dokumentteja ei ole vielä lisätty.
+
+   ![Luotu nosql_course.books-kokoelma, jossa ei vielä ole dokumentteja](docs/images/atlas/books-collection-empty.png)
+
+5. Lisää aineisto kokoelman **ADD DATA** -valikosta valitsemalla JSON- tai CSV-tuonti ja tiedosto [`data/books.json`](data/books.json). Atlasin valikkojen nimet voivat muuttua. Jos tuonti ei onnistu, ohita se: paikallinen Python-esimerkki lisää aineiston tietokantaan, kun yhteys on määritetty.
 
 ### Kopioi Python-yhteysmerkkijono
 
-1. Valitse klusterista **Connect → Drivers and Client Libraries**.
-2. Valitse kieleksi **Python** ja kirjastoksi **PyMongo (Synchronous)**.
+1. Avaa projektin vasemmasta valikosta **Database → Clusters**. Etsi klusterisi ja paina sen riviltä **Connect**.
+
+   ![Connect-painike klusterin rivillä Clusters-näkymässä](docs/images/atlas/connect-from-clusters.png)
+
+2. Valitse **Drivers and Client Libraries**. Tämä vaihtoehto on Python-sovelluksen yhteyttä varten. Älä valitse esimerkiksi **Atlas SQL**- tai **Compass**-vaihtoehtoa.
+
+   ![Atlasin yhteystapojen valinta; Drivers and Client Libraries on ylin vaihtoehto](docs/images/atlas/connect-method.png)
+
+3. Valitse kieleksi **Python** ja kirjastoksi **PyMongo (Synchronous)**.
 
    ![Python ja PyMongo valittuna Atlasin yhteysasetuksissa](docs/images/atlas/python-driver.png)
 
-3. Kopioi yhteysmerkkijono. Korvaa `<db_password>` tietokantakäyttäjän salasanalla. Jos salasanassa on erikoismerkkejä, URL-koodaa ne. Tallenna merkkijono paikalliseen `.env`-tiedostoon; älä jaa tai lisää sitä versionhallintaan.
+4. Vieritä Connect-ikkunaa alaspäin. **Configure connection string** -välilehdellä näkyy yhteysmerkkijono, joka alkaa yleensä `mongodb+srv://`. Kopioi se Atlasin kopiointipainikkeella. Aiempi kuvakaappaus näyttää tämän saman ikkunan yläosan; yhteysmerkkijonoa ei kuvata, koska se sisältää tunnistetietoja.
+5. Kun paikallinen projektikansio ja `.env`-tiedosto ovat valmiina (ks. luku 5), liitä yhteysmerkkijono `MONGODB_URI`-arvoksi. Säilytä rivin lainausmerkit ja korvaa `<db_password>` tietokantakäyttäjän salasanalla. Jos salasanassa on erikoismerkkejä, URL-koodaa ne. Jätä `MONGODB_DATABASE="nosql_course"` ennalleen.
+6. Älä ota yhteysmerkkijonosta kuvakaappausta, lähetä sitä viestissä tai lisää sitä GitHubiin. `.env` on lisätty `.gitignore`-tiedostoon, joten se jää paikalliseksi.
 
 ### Atlas-asetukset selkokielellä
 
@@ -222,6 +242,14 @@ uv run app.py
 ```
 
 Skripti yhdistää Atlasiin, tarkistaa yhteyden, lisää esimerkkikirjat vain tarvittaessa ja suorittaa kyselyesimerkkejä. Sen voi suorittaa useita kertoja turvallisesti samoilla `book_id`-arvoilla. Skripti ei poista tietoja.
+
+Onnistuneessa ajossa tuloste kertoo, että yhteys Atlasiin muodostui ja esimerkkidata on tietokannassa. Sen jälkeen näet kyselyiden tuloksia, kuten kirjojen määrän lajityypeittäin. Tarkka tuloste voi vaihdella.
+
+![Esimerkki onnistuneesta Atlas-yhteydestä ja kyselyiden tulosteesta](docs/images/atlas/python-run-success.png)
+
+Voit varmistaa tuloksen myös selaimessa: avaa Atlasin **Data Explorer → nosql_course → books**. **Documents**-välilehdellä pitäisi näkyä kuusi kirjadokumenttia.
+
+![Kuusi esimerkkikirjaa näkyvissä Atlasin Data Explorerissa](docs/images/atlas/books-data-visible.png)
 
 Suorita muut Python-skriptit samoilla riippuvuuksilla komennolla `uv run python oma_skripti.py`.
 
