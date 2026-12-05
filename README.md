@@ -269,7 +269,7 @@ Jos yhteys ei toimi, tarkista:
 
 Esimerkeissä käytetään `books`-kokoelmaa. MongoDB lisää dokumenttiin automaattisesti `_id`-kentän, jos et anna sitä itse.
 
-Aloita oma Python-tiedosto lataamalla asetukset ja valitsemalla kokoelma:
+Luo projektin juureen uusi Python-tiedosto, esimerkiksi `queries.py`. Älä muuta `app.py`-tiedostoa: se on valmis yhteys- ja dataesimerkki. Lisää uuteen tiedostoon ensin yhteyden alustus:
 
 ```python
 import os
@@ -281,36 +281,59 @@ load_dotenv()
 client = MongoClient(os.environ["MONGODB_URI"])
 database_name = os.getenv("MONGODB_DATABASE", "nosql_course")
 books = client[database_name]["books"]
+
+client.admin.command("ping")
+print(f"Yhteys toimii. Kokoelma: {database_name}.books")
+
+for book in books.find({}, {"_id": 0, "title": 1}).limit(5):
+    print(book)
+
+client.close()
 ```
 
-Suorita seuraavat kyselyesimerkit tämän alustuksen jälkeen. Sulje yhteys ohjelman lopussa komennolla `client.close()`.
+`ping` varmistaa yhteyden Atlas-klusteriin. Kysely hakee enintään viisi kirjan nimeä, ja `for`-silmukka tulostaa ne terminaaliin.
+
+![Yhteystesti onnistui ja kirjojen nimet tulostuivat terminaaliin](docs/images/atlas/queries-output.png)
+
+Suorita tiedosto projektin juurikansiossa:
+
+```bash
+uv run python queries.py
+```
+
+Kun kokeilet alla olevia esimerkkejä, lisää ne ennen `client.close()`-riviä. Voit ajaa kyselyesimerkkejä uudelleen. Kirjoitustoiminnot (`insert_one`, `update_one` ja `delete_one`) muuttavat tietokantaa, joten seuraa niiden ohjeita ennen suorittamista.
 
 ### Kirjoitustoiminnot (lyhyt sivuesimerkki)
 
 ```python
-books.insert_one({
-    "book_id": "book-001",
-    "title": "Kuun hiljainen planeetta",
+result = books.insert_one({
+    "book_id": "book-demo-001",
+    "title": "Kurssin testikirja",
     "author": "A. Esimerkki",
-    "year": 2024,
+    "year": 2025,
     "genres": ["tieteiskirjallisuus", "seikkailu"],
     "available": True,
 })
+print(f"Kirja lisättiin. MongoDB:n _id: {result.inserted_id}")
 ```
 
-Lisää useita dokumentteja kerralla komennolla `insert_many([...])`. Esimerkeissä `book_id` toimii yksinkertaisena tunnisteena; MongoDB lisää dokumenttiin lisäksi `_id`-kentän. Analyytikon tavallisessa työssä lukeminen ja analysointi ovat usein keskeisiä, joten kirjoitustoiminnot ovat tällä kurssilla sivuosassa. Harjoittele päivityksiä ja poistoja vain kurssin testidatalla.
+Tuloste kertoo, että lisäys onnistui, ja näyttää MongoDB:n dokumentille luoman `_id`-arvon. Käytä erillistä `book-demo-001`-testitunnusta; älä käytä `book-001`-tunnusta, joka kuuluu valmiiseen aineistoon. `insert_one` lisää uuden dokumentin joka ajolla, joten suorita esimerkki vain kerran. Kun lisäys on onnistunut, kommentoi tai poista tämä `insert_one`-lohko ennen tiedoston seuraavaa ajoa. Jos haluat kokeilla lisäystä uudelleen, poista edellinen `book-demo-001`-testidokumentti ensin tai käytä uutta tunnusta.
+
+Lisää useita dokumentteja kerralla komennolla `insert_many([...])`. Esimerkeissä `book_id` toimii yksinkertaisena tunnisteena; MongoDB lisää dokumenttiin lisäksi `_id`-kentän. Päivitys- ja poistoesimerkit käyttävät samaa erillistä testidokumenttia: kokeile niitä vasta, kun `book-demo-001` on lisätty. Poiston jälkeen samaa dokumenttia ei enää löydy, joten `modified_count` tai `deleted_count` voi seuraavalla ajolla olla nolla. Analyytikon tavallisessa työssä lukeminen ja analysointi ovat usein keskeisiä, joten kirjoitustoiminnot ovat tällä kurssilla sivuosassa. Harjoittele päivityksiä ja poistoja vain kurssin testidatalla.
 
 ### Hae dokumentteja
 
 ```python
 # Kaikki tieteiskirjallisuuden kirjat
-books.find({"genres": "tieteiskirjallisuus"})
+for book in books.find({"genres": "tieteiskirjallisuus"}):
+    print(book)
 
 # Vuoden 2020 jälkeen julkaistut, uusimmasta vanhimpaan; näytä valitut kentät
-books.find(
+for book in books.find(
     {"year": {"$gt": 2020}},
     {"_id": 0, "title": 1, "year": 1},
-).sort("year", -1).limit(5)
+).sort("year", -1).limit(5):
+    print(book)
 ```
 
 Yleisiä vertailuoperaattoreita ovat `$gt` (suurempi kuin), `$gte` (suurempi tai yhtä suuri kuin), `$lt` (pienempi kuin) ja `$in` (arvo löytyy listasta). Suodatin `{"genres": "tieteiskirjallisuus"}` löytää dokumentit, joiden taulukossa on kyseinen arvo.
@@ -318,12 +341,14 @@ Yleisiä vertailuoperaattoreita ovat `$gt` (suurempi kuin), `$gte` (suurempi tai
 ### Päivitä ja poista dokumentteja
 
 ```python
-books.update_one(
-    {"book_id": "book-001"},
+update_result = books.update_one(
+    {"book_id": "book-demo-001"},
     {"$set": {"available": False}},
 )
+print(f"Päivitettyjä dokumentteja: {update_result.modified_count}")
 
-books.delete_one({"book_id": "book-001"})
+delete_result = books.delete_one({"book_id": "book-demo-001"})
+print(f"Poistettuja dokumentteja: {delete_result.deleted_count}")
 ```
 
 Ole tarkka suodattimien kanssa: tyhjä suodatin `{}` osuu kaikkiin dokumentteihin. Käytä harjoituksissa erillistä kurssitietokantaa, tarkista suodatin ennen tietojen muuttamista tai poistamista äläkä tee laajoja päivityksiä tai poistoja itsellesi tärkeään dataan.
@@ -337,7 +362,8 @@ pipeline = [
     {"$sort": {"book_count": -1}},
 ]
 
-books.aggregate(pipeline)
+for result in books.aggregate(pipeline):
+    print(result)
 ```
 
 Aggregointiputki käsittelee dokumentteja vaiheittain. Tässä `$unwind` tekee väliaikaisen tietueen jokaiselle lajityypille, `$group` laskee niiden määrät ja `$sort` järjestää tulokset.
@@ -357,7 +383,8 @@ pipeline = [
     {"$sort": {"book_count": -1}},
 ]
 
-books.aggregate(pipeline)
+for result in books.aggregate(pipeline):
+    print(result)
 ```
 
 PyMongo palauttaa `find()`- ja `aggregate()`-kutsujen tulokset kursoreina. Tulosta tulokset käymällä ne läpi:
@@ -409,11 +436,12 @@ Esitä jokaisen tehtävän tuloksesta lyhyt johtopäätös. Hyvässä analyysiss
 ## Projektin tiedostot
 
 - [`app.py`](app.py) — yhteystarkistus, esimerkkidatan turvallinen lisäys ja kyselyesimerkit.
+- [`queries.py`](queries.py) — oma PyMongo-kyselytiedosto yhteyden ja kyselyiden harjoitteluun.
 - [`data/books.json`](data/books.json) — pieni esimerkkiaineisto Atlas-tuontia tai tarkastelua varten.
 - [`.env.example`](.env.example) — paikallisten asetusten malli, jossa on paikkamerkit.
 - [`pyproject.toml`](pyproject.toml) — projektin metatiedot ja riippuvuusvaatimukset.
 - [`uv.lock`](uv.lock) — tarkat riippuvuusversiot toistettavia uv-asennuksia varten.
-- [`docs/images/atlas/`](docs/images/atlas/) — rajatut kuvakaappaukset Atlas-klusterin käyttöönotosta ja Python-yhteydestä.
+- [`docs/images/atlas/`](docs/images/atlas/) — oppaan kuvakaappaukset Atlasin käyttöönotosta, tietokannasta, Python-yhteydestä ja tulosteista.
 
 ## Lisenssi
 
