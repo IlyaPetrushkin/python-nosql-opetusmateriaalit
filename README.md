@@ -110,9 +110,22 @@ MongoDB:n käyttöliittymä voi muuttua. Jos painike tai valikko on siirtynyt, e
 
 ## 3. Luo MongoDB Atlas -tili
 
-1. Avaa [MongoDB Atlasin aloitussivu](https://www.mongodb.com/cloud/atlas/register) ja luo tili tai kirjaudu sisään.
-2. Käytä sähköpostiosoitetta, johon pääset myös opintojen jälkeen. Atlas-tili on eri asia kuin myöhemmin luotava tietokantakäyttäjä.
-3. Vahvista sähköpostiosoite ja tee muut Atlaksen pyytämät tilin suojausvaiheet. Älä jaa vahvistuskoodeja tai MFA-salaisuuksia kenellekään.
+1. Avaa [MongoDB-tilin rekisteröitymissivu](https://account.mongodb.com/account/register). Jos aloitat MongoDB:n etusivulta, valitse **Get Started**. Jos sivu näyttää kirjautumisnäkymän, valitse **Sign Up**.
+
+   ![MongoDB:n etusivu, jossa Get Started vie rekisteröitymiseen](docs/images/atlas/atlas-homepage.png)
+
+   ![Kirjautumisnäkymän Sign Up -linkki](docs/images/atlas/atlas-login-signup.png)
+
+2. Täytä rekisteröintilomake. Käytä sähköpostiosoitetta, johon pääset myös opintojen jälkeen. Atlas-tili on eri asia kuin myöhemmin luotava tietokantakäyttäjä.
+
+   ![MongoDB-tilin tyhjä rekisteröintilomake](docs/images/atlas/atlas-account-register.png)
+
+3. Vahvista sähköpostiosoite, jos sitä pyydetään. Atlas voi sen jälkeen pyytää ottamaan käyttöön monivaiheisen tunnistautumisen (MFA).
+4. Valitse MFA-tapa. Turva-avain tai tunnistussovellus on suositeltava vaihtoehto; sähköposti on myös mahdollinen. Sähköpostivahvistus lähetetään tämän tilin rekisteröityyn osoitteeseen.
+
+   ![MongoDB-tilin MFA-vaihtoehdot; kuvasta on rajattu osoiterivi pois](docs/images/atlas/atlas-mfa-options.png)
+
+   Älä jaa vahvistuskoodeja, MFA-salaisuuksia tai palautuskoodeja. Älä ota niistä kuvakaappauksia.
 
 Tilin luomisen jälkeen jatka uuden Atlas-projektin luomiseen.
 
@@ -129,10 +142,16 @@ Tilin luomisen jälkeen jatka uuden Atlas-projektin luomiseen.
 
    ![Atlasin klusteritasot; Free on valittuna](docs/images/atlas/free-cluster.png)
 
-4. Valitse klusterille nimi ja alue. Valitse käytettävissä oleva lähialue. Jätä Atlaksen näyteaineisto pois päältä, koska kurssilla käytetään omaa aineistoa.
+4. Valitse klusterille nimi ja alue. Valitse käytettävissä oleva lähialue. Poista **Preload sample dataset** -valinta, koska kurssilla käytetään omaa aineistoa. Valinta voi olla oletuksena päällä.
+
+   ![Free M0 -klusterin aloitusnäkymä; poista Preload sample dataset -valinta ennen jatkamista](docs/images/atlas/atlas-free-cluster-setup.png)
+
+   Kuvassa näyteaineiston valinta on vielä päällä, jotta löydät valintaruudun. Poista valinta ennen kuin painat **Set up a free cluster for me**.
 5. Jos haluat harjoitella verkkoyhteyksien ja tietokantakäyttäjän määritystä itse, poista **Automate security setup** -valinta. Odota, että klusterin tila on **ACTIVE**.
 
-   ![Valmis maksuton klusteri Atlasissa](docs/images/atlas/cluster-free-active.png)
+   ![Aktiivinen Free-klusteri, jossa datakoko on vielä 0 B](docs/images/atlas/cluster-active-no-data.png)
+
+   Tämä näkymä on normaali: klusteri on valmis, mutta kurssitietokantaa ei ole vielä luotu. Jos peruit Atlaksen ehdottaman näyteaineiston tai tietokannan luomisen, se ei haittaa. Luo oma `nosql_course`-tietokanta ja `books`-kokoelma seuraavassa Data Explorer -vaiheessa. MongoDB voi luoda ne myös automaattisesti, kun sovellus lisää ensimmäisen dokumentin.
 
 ### Määritä verkkoyhteys ja tietokantakäyttäjä
 
