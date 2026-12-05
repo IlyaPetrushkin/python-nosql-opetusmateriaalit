@@ -14,37 +14,41 @@ Etene oppaassa järjestyksessä kurssin aikana tai käytä sitä myöhemmin itse
 - Ryhmitellä ja laskea tietoja aggregointiputkella sekä tehdä peruslukutoimintoja Pythonilla.
 - Arvioida, milloin dokumenttimalli sopii käsiteltävään ongelmaan.
 
-## Kurssiohjelma (2 päivää, 5 tuntia päivässä)
+## Kurssiohjelma (2 päivää, klo 9.00–15.00)
 
-Ajat ovat suuntaa-antavia. Pidä taukoja tarpeen mukaan.
+Kumpanakin päivänä on viisi tuntia kurssiaikaa; lounastauko ei sisälly siihen. Kaksi 15 minuutin taukoa sisältyvät kurssiaikaan, joten varsinaista työskentelyaikaa on päivässä 4 tuntia 30 minuuttia. Lounas on klo 11.30–12.30 ja tauot klo 10.00–10.15 sekä 13.30–13.45.
 
-### Päivä 1 — NoSQL-perusteet ja MongoDB Atlas (5 tuntia)
-
-| Aika | Aihe | Mitä teet |
-| --- | --- | --- |
-| 9:30–9:30 | Aloitus ja analyysikysymykset | Käy läpi oppimistavoitteet ja tutustu siihen, millaisiin kysymyksiin kurssin aineistosta haetaan vastauksia. |
-| 0:30–1:15 | SQL ja NoSQL | Vertaa tauluja, rivejä ja liitoksia kokoelmiin, dokumentteihin ja sisäkkäiseen dataan. Keskustele analyytikon näkökulmasta kompromisseista. |
-| 1:15–1:25 | Tauko | |
-| 1:25–2:10 | Dokumentit ja analyysikyselyt | Tutustu BSON-/JSON-tyylisiin dokumentteihin, kenttiin, taulukoihin ja suodattimiin. Muuta kysymys datasta hakuehdoiksi. |
-| 2:10–2:55 | Atlas-tilin luominen | Rekisteröidy selaimessa, luo projekti ja maksuton klusteri, jos sellainen on tarjolla. |
-| 2:55–3:05 | Tauko | |
-| 3:05–3:50 | Atlaksen määritykset | Salli nykyinen IP-osoitteesi, luo tietokantakäyttäjä ja tutustu klusterin asetuksiin. |
-| 3:50–4:35 | Atlasin Data Explorer | Luo tietokanta ja kokoelma, tuo esimerkkidata ja tutki sen rakennetta selaimessa. |
-| 4:35–5:00 | Kyselyharjoitus selaimessa | Suodata esimerkkiaineistoa ja kirjaa ylös kysymyksiä, joihin haluat vastata Pythonilla toisena päivänä. |
-
-### Päivä 2 — Python, kyselyt ja harjoitukset (5 tuntia)
+### Päivä 1 — NoSQL-perusteet, Atlas ja ensimmäinen Python-yhteys
 
 | Aika | Aihe | Mitä teet |
 | --- | --- | --- |
-| 0:00–0:20 | Kertaus | Kertaa dokumentit ja varmista, että Atlas-projektisi on käytettävissä. |
-| 0:20–1:00 | Python-yhteys | Määritä `.env`, suorita valmiiksi asennetut riippuvuudet ja yhdistä Atlasiin PyMongolla. |
-| 1:00–1:10 | Tauko | |
-| 1:10–2:00 | Kyselyt Pythonilla | Hae dokumentteja suodattimilla, valitse kenttiä, lajittele tulokset ja rajaa niiden määrää. |
-| 2:00–2:45 | Aggregointi analyysissä | Ryhmittele dataa, laske yhteenvetoja ja tulkitse tuloksia analyysikysymyksen kannalta. |
-| 2:45–2:55 | Tauko | |
-| 2:55–3:35 | Python ja analyysitulokset | Käy läpi kyselyn tulokset Pythonissa ja harjoittele niiden esittämistä tai vientiä. |
-| 3:35–4:40 | Itsenäinen analyysiharjoitus | Vastaa alla oleviin kirjakokoelman analyysikysymyksiin. |
-| 4:40–5:00 | Yhteenveto ja jatko | Käy löydökset läpi, kertaa turvalliset tietokantatavat ja valitse seuraavat opiskelun aiheet. |
+| 9.00–9.30 | Aloitus ja analyysikysymykset | Käy läpi oppimistavoitteet ja tutustu siihen, millaisiin kysymyksiin kurssin aineistosta haetaan vastauksia. |
+| 9.30–10.00 | SQL, NoSQL ja dokumentit | Vertaa tauluja, rivejä ja liitoksia kokoelmiin, dokumentteihin ja sisäkkäiseen dataan. |
+| 10.00–10.15 | Tauko | |
+| 10.15–11.00 | Atlas-tili, projekti ja klusteri | Luo Atlas-tili ja kurssiprojekti sekä maksuton klusteri, jos sellainen on tarjolla. |
+| 11.00–11.30 | Verkkoyhteys ja tietokantakäyttäjä | Salli nykyinen IP-osoitteesi ja luo tietokantakäyttäjä. |
+| 11.30–12.30 | Lounas | |
+| 12.30–13.15 | Data Explorer | Luo `nosql_course`-tietokanta ja `books`-kokoelma sekä tutustu selaimen näkymään. |
+| 13.15–13.30 | Python-yhteyden asetukset | Valitse Atlasissa Python ja PyMongo sekä kopioi yhteysmerkkijono turvallisesti paikalliseen `.env`-tiedostoon. |
+| 13.30–13.45 | Tauko | |
+| 13.45–14.30 | Yhdistä Pythonilla | Suorita uv-projekti, muodosta yhteys Atlasiin ja lisää esimerkkikirjat. |
+| 14.30–15.00 | Tarkista data ja kertaa | Varmista, että kirjat näkyvät Data Explorerissa, ja kertaa päivän vaiheet. |
+
+### Päivä 2 — Kyselyt, aggregointi ja analyysiharjoitus
+
+| Aika | Aihe | Mitä teet |
+| --- | --- | --- |
+| 9.00–9.20 | Kertaus | Kertaa dokumentit ja varmista, että Atlas-projektisi ja Python-yhteytesi toimivat. |
+| 9.20–10.00 | Kyselyiden suunnittelu | Muuta analyysikysymys suodattimiksi ja keskustele siitä, mitä kenttiä tarvitset vastaukseen. |
+| 10.00–10.15 | Tauko | |
+| 10.15–11.00 | Kyselyt Pythonilla | Hae dokumentteja, valitse kenttiä, lajittele tuloksia ja rajaa niiden määrää. |
+| 11.00–11.30 | Päivitykset ja poistot | Kokeile kirjoitustoimintoja vain kurssin testidatalla ja tarkista suodattimet ennen muutoksia. |
+| 11.30–12.30 | Lounas | |
+| 12.30–13.30 | Aggregointi analyysissä | Ryhmittele dataa, laske yhteenvetoja ja tulkitse tuloksia analyysikysymyksen kannalta. |
+| 13.30–13.45 | Tauko | |
+| 13.45–14.15 | Kyselytulokset ja CSV | Käsittele tuloksia Pythonissa ja harjoittele niiden vientiä CSV-tiedostoon. |
+| 14.15–14.50 | Itsenäinen analyysiharjoitus | Vastaa alla oleviin kirjakokoelman analyysikysymyksiin. |
+| 14.50–15.00 | Yhteenveto ja jatko | Käy löydökset läpi, kertaa turvalliset tietokantatavat ja valitse seuraavat opiskelun aiheet. |
 
 ## 1. NoSQL ja SQL lyhyesti
 
