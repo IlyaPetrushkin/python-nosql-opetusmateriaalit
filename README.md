@@ -63,31 +63,30 @@ MongoDB tallentaa tietueet **dokumentteina** (BSON on JSON-tyyppisen tiedon bin�
 
 | Relaatiotietokannan käsite | MongoDB-käsite |
 | --- | --- |
-| Tietokanta | Tietokanta |
-| Taulu | Kokoelma |
-| Rivi | Dokumentti |
-| Sarake | Kenttä |
-| Taulujen liittäminen | Tietojen sisällyttäminen dokumenttiin tai viittaus toiseen dokumenttiin |
-| Skeema määritellään usein etukäteen | Dokumenttien rakenne voi joustaa; tarvittaessa voidaan käyttää validointia |
+| Tietokanta (*database*) | Tietokanta (*database*) |
+| Taulu (*table*) | Kokoelma (*collection*) |
+| Rivi (*row*) | Dokumentti (*document*) |
+| Sarake (*column*) | Kenttä (*field*) |
+| Taulujen liittäminen (*join*) | Tietojen sisällyttäminen (*embedding*) tai viittaus (*reference*) toiseen dokumenttiin |
+| Skeema (*schema*) määritellään usein etukäteen | Joustava skeema (*flexible schema*); validointi (*validation*) on myös mahdollista |
 
 Vertailu auttaa hahmottamaan käsitteitä, mutta vastineet eivät ole täysin samoja. SQL-tietokannoissa voidaan käsitellä joustavaa dataa, ja MongoDB:ssä voidaan validoida dokumentteja sekä mallintaa suhteita. Kumpikaan lähestymistapa ei ole automaattisesti parempi.
 
-**Tyypillisiä kompromisseja**
+**Relaatio- ja dokumenttitietokantojen erot käytännössä**
 
-- Yhdessä luettavat tiedot voi tallentaa samaan dokumenttiin, mikä voi yksinkertaistaa joitakin lukutoimintoja.
-- Relaatiotietokannat soveltuvat hyvin tilanteisiin, joissa on paljon suhteita, tapahtumia ja useisiin tauluihin ulottuvia rajoitteita.
-- Joustava dokumenttirakenne voi helpottaa alkuvaiheen muutoksia, mutta epäyhtenäinen data voi vaikeuttaa sovelluksen ylläpitoa.
-- Tietomallinnus riippuu sovelluksen luku- ja kirjoitustavoista. Kaiken sisällyttäminen yhteen dokumenttiin tai kaiken hajauttaminen erilleen eivät ole hyviä oletusratkaisuja.
+- Jos esimerkiksi kirjan nimi, kirjoittaja ja julkaisuvuosi haetaan yleensä samalla kertaa, ne voidaan tallentaa samaan dokumenttiin. Silloin sovellus voi hakea ne yhdellä kyselyllä.
+- Relaatiotietokannat sopivat usein tilanteisiin, joissa tiedot liittyvät toisiinsa. Niissä voidaan esimerkiksi varmistaa, että tilaus liittyy olemassa olevaan asiakkaaseen, ja käsitellä usean taulun muutokset yhtenä kokonaisuutena.
+- MongoDBssä saman kokoelman dokumenteissa voi olla eri kenttiä. Tämä joustavuus voi helpottaa tietomallin muuttamista, mutta jos dokumenttien rakenteet poikkeavat paljon toisistaan, sovelluksen kyselyitä ja koodia voi olla vaikeampi ylläpitää.
+- MongoDBssä päätetään, mitkä tiedot tallennetaan samaan dokumenttiin ja mitkä erikseen. Esimerkiksi kirjan lajityypit voi tallentaa kirjan dokumenttiin. Jos useilla kirjoilla on sama kirjoittaja, kirjoittajan tiedot voi tallentaa erilliseen dokumenttiin, johon kirjat viittaavat. Valintaan vaikuttaa se, haetaanko ja päivitetäänkö tietoja yleensä yhdessä vai erikseen.
 
 ## 2. Ennen kurssia: valmistele tietokone
 
 - Tietokone, ajantasainen verkkoselain ja internetyhteys.
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) asennettuna. uv hallitsee projektin Python-ympäristöä ja riippuvuuksia.
 - Pääsy komentoriville: Windows PowerShell, macOS:n Terminal tai Linuxin pääte.
-- Lupa luoda MongoDB Atlas -tili. Tarkista ensin organisaatiosi tai oppilaitoksesi tilikäytännöt.
 - Maksutonta harjoitustasoa varten ei yleensä tarvita maksutapaa, mutta pilvipalveluntarjoajien vaihtoehdot ja Atlas-paketit voivat muuttua. Tarkista Atlasissa näkyvä paketti ja hinnoittelu ennen resurssien luomista.
 
-Tee ennen kurssia seuraavat vaiheet, jotta asennuksiin ei kulu kurssiaikaa:
+Tee ennen kurssia seuraavat vaiheet, jotta asennuksiin ei kulu kurssiaikaa: (TODO)
 
 1. Asenna uv virallisen [asennusohjeen](https://docs.astral.sh/uv/getting-started/installation/) mukaan. Ohjeessa on Windows-, macOS- ja Linux-vaihtoehdot.
 2. Kloonaa tai lataa tämä GitHub-projekti.
@@ -101,21 +100,59 @@ Tee ennen kurssia seuraavat vaiheet, jotta asennuksiin ei kulu kurssiaikaa:
 
 5. Älä asenna MongoDB Compassin kaltaisia lisätyökaluja kurssia varten. Niitä ei tarvita harjoituksiin.
 
-Jos et pysty asentamaan uv:tä tai suorittamaan komentoja, ilmoita siitä opettajalle ennen kurssia. MongoDB Atlas -tilin ja klusterin voit luoda yhdessä muiden kanssa kurssin ensimmäisenä päivänä.
+Jos et pysty asentamaan uv:tä tai suorittamaan komentoja, ilmoita siitä opettajalle ennen kurssia. MongoDB Atlas -tilin ja klusterin voit luoda yhdessä muiden kanssa kurssin ensimmäisenä päivänä. (TODO)
 
 MongoDB:n käyttöliittymä voi muuttua. Jos painike tai valikko on siirtynyt, etsi kyseinen toiminto virallisesta [Atlas-dokumentaatiosta](https://www.mongodb.com/docs/atlas/).
 
-## 3. Luo Atlas-tili ja tietokanta
+## 3. Luo MongoDB Atlas -tili
 
-1. Avaa [MongoDB Atlas](https://www.mongodb.com/atlas) ja luo tili tai kirjaudu sisään.
-2. Luo kurssia varten projekti, esimerkiksi `NoSQL-kurssi`.
-3. Luo klusteri. Valitse maksuton tai jaettu vaihtoehto, jos Atlas tarjoaa sellaisen tilillesi ja alueellesi. Nimet ja saatavuus vaihtelevat. Pieneen harjoitukseen ei tarvita suurta tai maksullista klusteria.
-4. Lisää nykyinen julkinen IP-osoitteesi projektin **Network Access** -osioon (verkon käyttöoikeudet; käyttöliittymässä voi näkyä myös nimi **IP Access List**). Jos IP-osoitteesi vaihtuu, päivitä sallittujen osoitteiden luettelo. Älä salli yhteyksiä kaikkialta (`0.0.0.0/0`) helpotuksen vuoksi: se altistaa tietokannan yhteysyrityksille mistä tahansa IP-osoitteesta, eikä se sovi tähän kurssiin.
-5. Luo **Database Access** -osiossa tietokantakäyttäjä ja säilytä käyttäjätunnus ja salasana yksityisesti. Tämä käyttäjä on eri asia kuin Atlas-verkkosivuston kirjautumistunnus. Anna vain kurssiin tarvittavat käyttöoikeudet äläkä käytä henkilökohtaisia tai tuotantotunnuksia.
-6. Odota, että klusteri on valmis.
-7. Avaa klusterin **Browse Collections** -näkymä. Luo tietokanta `nosql_course` ja kokoelma `books` tai anna Python-esimerkin luoda ne ensimmäisen lisäyksen yhteydessä.
-8. Voit tuoda esimerkkidatan selaimessa valitsemalla kokoelmasta **Add Data / Import JSON or CSV** (lisäys- tai tuontivalikon nimi voi vaihdella) ja valitsemalla tiedoston [`data/books.json`](data/books.json). Jos tuontityökalu ei hyväksy JSON-taulukkoa, tuo dokumentit yksi kerrallaan tai ohita selaintuonti ja anna Python-esimerkin lisätä data.
-9. Avaa klusterin **Connect**-toiminto, valitse sovellus/ajuri ja kopioi Python-yhteysmerkkijono. Korvaa salasanapaikkamerkki tietokantakäyttäjän salasanalla. Älä jaa tai lisää yhteysmerkkijonoa versionhallintaan.
+1. Avaa [MongoDB Atlasin aloitussivu](https://www.mongodb.com/cloud/atlas/register) ja luo tili tai kirjaudu sisään.
+2. Käytä sähköpostiosoitetta, johon pääset myös opintojen jälkeen. Atlas-tili on eri asia kuin myöhemmin luotava tietokantakäyttäjä.
+3. Vahvista sähköpostiosoite ja tee muut Atlaksen pyytämät tilin suojausvaiheet. Älä jaa vahvistuskoodeja tai MFA-salaisuuksia kenellekään.
+
+Tilin luomisen jälkeen jatka uuden Atlas-projektin luomiseen.
+
+## 4. Luo projekti, klusteri ja tietokanta
+
+### Luo projekti ja maksuton klusteri
+
+1. Luo projekti Atlasissa, esimerkiksi nimellä `NoSQL-kurssi`. Tunnisteet (*tags*) ovat valinnaisia.
+
+   ![Atlas-projektin luonti; tunnisteet ovat valinnaisia](docs/images/atlas/project-create.png)
+
+2. Valitse projektissa **Build a Database** tai **Create**, jotta pääset luomaan klusterin.
+3. Valitse testi- ja kehityskäyttöön **Free**. Älä valitse **M10**- tai **Flex**-tasoa, jos tavoitteena on maksuton harjoitusklusteri. Tarkista hinnasta, että siinä lukee `$0/hour`.
+
+   ![Atlasin klusteritasot; Free on valittuna](docs/images/atlas/free-cluster.png)
+
+4. Valitse klusterille nimi ja alue. Valitse käytettävissä oleva lähialue. Jätä Atlaksen näyteaineisto pois päältä, koska kurssilla käytetään omaa aineistoa.
+5. Jos haluat harjoitella verkkoyhteyksien ja tietokantakäyttäjän määritystä itse, poista **Automate security setup** -valinta. Odota, että klusterin tila on **ACTIVE**.
+
+   ![Valmis maksuton klusteri Atlasissa](docs/images/atlas/cluster-free-active.png)
+
+### Määritä verkkoyhteys ja tietokantakäyttäjä
+
+1. Avaa klusterin **Connect**-toiminto ja lisää nykyinen IP-osoitteesi valitsemalla **Add Your Current IP Address**. Voit tehdä tämän myös kohdassa **Security → Database & Network Access → IP Access List**. Jos IP-osoitteesi vaihtuu, lisää uusi osoite. Älä käytä sallintaa kaikkialta (`0.0.0.0/0`).
+2. Connect-ikkunan käyttäjänluontipikatoiminto voi antaa ensimmäiselle käyttäjälle `atlasAdmin`-oikeudet. Ne ovat laajat oikeudet.
+
+   ![Atlasin yhteysasetusten näkymä: IP-osoitteen lisääminen ja tietokantakäyttäjän luonti](docs/images/atlas/security-setup.png)
+
+   Suositeltu tapa kurssilla on sulkea Connect-ikkuna IP-osoitteen lisäämisen jälkeen ja luoda rajattu käyttäjä kohdassa **Security → Database & Network Access → Database Users → Add New Database User**. Valitse salasanatunnistautuminen ja `readWrite`-rooli vain `nosql_course`-tietokantaan. Käytä yksilöllistä salasanaa ja säilytä se turvallisesti. Jos käytät Connect-ikkunan `atlasAdmin`-pikatoimintoa, käytä sitä vain tässä erillisessä harjoitusprojektissa, äläkä missään oikeassa tai tuotantodatassa.
+
+### Luo tietokanta ja kokoelma
+
+1. Avaa klusterin **Add Data**- tai **Browse Collections** -toiminto ja valitse tietokannan luonti.
+2. Anna tietokannan nimeksi `nosql_course` ja kokoelman nimeksi `books`.
+3. Voit tuoda esimerkkidatan selaimessa valitsemalla kokoelmasta **Add Data / Import JSON or CSV** ja valitsemalla tiedoston [`data/books.json`](data/books.json). Atlasin valikot voivat muuttua. Jos JSON-taulukon tuonti ei onnistu, ohita selaintuonti: Python-esimerkki lisää aineiston tietokantaan.
+
+### Kopioi Python-yhteysmerkkijono
+
+1. Valitse klusterista **Connect → Drivers and Client Libraries**.
+2. Valitse kieleksi **Python** ja kirjastoksi **PyMongo (Synchronous)**.
+
+   ![Python ja PyMongo valittuna Atlasin yhteysasetuksissa](docs/images/atlas/python-driver.png)
+
+3. Kopioi yhteysmerkkijono. Korvaa `<db_password>` tietokantakäyttäjän salasanalla. Jos salasanassa on erikoismerkkejä, URL-koodaa ne. Tallenna merkkijono paikalliseen `.env`-tiedostoon; älä jaa tai lisää sitä versionhallintaan.
 
 ### Atlas-asetukset selkokielellä
 
@@ -138,7 +175,7 @@ Jos haluat kokeilla Compassin käyttöä, asenna se etukäteen [viralliselta lat
 
 Yhdistä Compass Atlas-klusteriin Atlaksen **Connect**-toiminnolla ja valitse Compassin yhteysvaihtoehto. Yhteysmerkkijono sisältää tunnistetietoja: älä jaa sitä näytönjaossa tai lisää sitä versionhallintaan. Compassin selaus- ja kyselytoiminnot ovat lisätapa tarkastella samaa dataa, jota käytät kurssilla Atlasin ja Pythonin kautta.
 
-## 4. Luo paikallinen yhteys Atlasiin
+## 5. Luo paikallinen yhteys Atlasiin
 
 Kloonaa tai lataa GitHub-projekti ja avaa pääte projektin kansiossa:
 
@@ -176,7 +213,7 @@ Jos salasanassa on esimerkiksi merkkejä `@`, `:`, `/`, `?`, `#` tai `%`, koodaa
 
 Git ohittaa `.env`-tiedoston. Älä koskaan lisää sitä versionhallintaan, liitä julkiseen tikettiin tai sisällytä kuvakaappaukseen. Jos tunnistetiedot paljastuvat, vaihda ne heti Atlasissa. `.env.example` sisältää vain paikkamerkkejä.
 
-## 5. Yhdistä tietokantaan ja suorita esimerkki
+## 6. Yhdistä tietokantaan ja suorita esimerkki
 
 Suorita yhteys- ja kyselyesimerkki:
 
@@ -196,7 +233,7 @@ Jos yhteys ei toimi, tarkista:
 4. `MONGODB_URI` on määritetty `.env`-tiedostossa ja `uv sync` on suoritettu onnistuneesti.
 5. Verkkosi sallii lähtevät yhteydet Atlasiin.
 
-## 6. Suorita kyselyitä
+## 7. Suorita kyselyitä
 
 Esimerkeissä käytetään `books`-kokoelmaa. MongoDB lisää dokumenttiin automaattisesti `_id`-kentän, jos et anna sitä itse.
 
@@ -310,7 +347,7 @@ with open("genre_summary.csv", "w", newline="", encoding="utf-8") as csv_file:
     writer.writerows(results)
 ```
 
-## 7. Harjoitus: analysoi kirja-aineistoa
+## 8. Harjoitus: analysoi kirja-aineistoa
 
 Käytä `books`-kokoelmaa ja esimerkkidataa. Ratkaise tehtävät Pythonilla ja kirjoita ensin muistiin, mihin analyysikysymykseen haluat vastauksen.
 
@@ -330,7 +367,7 @@ Käytä `books`-kokoelmaa ja esimerkkidataa. Ratkaise tehtävät Pythonilla ja k
 
 Esitä jokaisen tehtävän tuloksesta lyhyt johtopäätös. Hyvässä analyysissä ei riitä, että kysely toimii: tarkista, että tulos vastaa kysymykseen, ja kerro, mitä se tarkoittaa.
 
-## 8. Miten jatkaa
+## 9. Miten jatkaa
 
 - Tutustu MongoDB:n [PyMongo-dokumentaatioon](https://www.mongodb.com/docs/languages/python/pymongo-driver/current/) ja [kyselyohjeisiin](https://www.mongodb.com/docs/manual/tutorial/query-documents/).
 - Opiskele [tietomallinnusta](https://www.mongodb.com/docs/manual/data-modeling/) ja [aggregointiputkia](https://www.mongodb.com/docs/manual/aggregation/).
@@ -344,6 +381,7 @@ Esitä jokaisen tehtävän tuloksesta lyhyt johtopäätös. Hyvässä analyysiss
 - [`.env.example`](.env.example) — paikallisten asetusten malli, jossa on paikkamerkit.
 - [`pyproject.toml`](pyproject.toml) — projektin metatiedot ja riippuvuusvaatimukset.
 - [`uv.lock`](uv.lock) — tarkat riippuvuusversiot toistettavia uv-asennuksia varten.
+- [`docs/images/atlas/`](docs/images/atlas/) — rajatut kuvakaappaukset Atlas-klusterin käyttöönotosta ja Python-yhteydestä.
 
 ## Lisenssi
 
