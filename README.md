@@ -450,30 +450,7 @@ Käytä `books`-kokoelmaa ja esimerkkidataa. Ratkaise tehtävät Pythonilla ja k
 
 Esitä jokaisen tehtävän tuloksesta lyhyt johtopäätös. Hyvässä analyysissä ei riitä, että kysely toimii: tarkista, että tulos vastaa kysymykseen, ja kerro, mitä se tarkoittaa.
 
-## 9. Valmistele Jupyter Notebookin kernel
-
-Notebook-harjoitukset tarvitsevat projektin riippuvuudet. Avaa VS Coden
-terminaali siinä projektikansiossa, jossa `pyproject.toml` sijaitsee, ja
-suorita:
-
-```bash
-uv sync
-```
-
-Jos projektin ympäristö ei näy Notebookin kernel-valikossa, rekisteröi se:
-
-```bash
-uv run python -m ipykernel install --user --name python-nosql --display-name "Python NoSQL (.venv)"
-```
-
-Avaa Notebook, valitse oikeasta yläkulmasta **Select Kernel → Select Another
-Kernel → Jupyter Kernel → Python NoSQL (.venv)** ja suorita ensimmäinen
-koodisolu. Kurssikansion nimi voi olla `python-nosql-opetusmateriaalit`, mutta
-komennot ajetaan projektin sisältä — siitä kansiosta, jossa `pyproject.toml`,
-`.env` ja Notebook ovat. Kerneliksi valitaan projektin `.venv`, ei kansionimen
-mukaan muuta Python-ympäristöä.
-
-## 10. Tuo ja analysoi Kaggle-kirja-aineisto
+## 9. Tuo ja analysoi Kaggle-kirja-aineisto Notebookissa
 
 Tässä harjoituksessa käytetään samaa Atlas-klusteria kuin
 `nosql_course`-esimerkeissä, mutta luodaan sen alle **oma tietokanta**
@@ -489,6 +466,11 @@ pienestä `nosql_course.books`-esimerkkikokoelmasta.
 4. Varmista, että Data Explorerin vasemmassa puussa näkyvät
    `kaggle_books` → `books`. Tyhjä kokoelma on ennen tuontia normaali.
 
+Kun aineisto on tuotu, Atlasin Data Explorerissa näkyvät molemmat tietokannat
+ja `kaggle_books`-tietokannan `books`-kokoelma:
+
+![Atlas Data Explorerissa näkyvät kaggle_books.books ja nosql_course.books](docs/images/atlas/kaggle-books-database.png)
+
 ### Lisää analyysin tietokanta `.env`-asetuksiin
 
 Säilytä nykyinen `MONGODB_URI` ja tavallisen harjoituksen tietokanta-asetus.
@@ -503,6 +485,21 @@ MONGODB_DATABASE_ANALYSIS="kaggle_books"
 `MONGODB_DATABASE_ANALYSIS`-asetusta käyttävät sekä tuontiohjelma että
 Notebook. Atlasin tietokantakäyttäjällä pitää olla `readWrite`-oikeus
 `kaggle_books`-tietokantaan. Älä kopioi `.env`-tiedoston salasanaa Notebookiin.
+
+### Valmistele Python-ympäristö ja Notebookin kernel
+
+Aja projektin pääkansiossa:
+
+```bash
+uv sync
+```
+
+Jos projektin Python-ympäristö ei näy Notebookin kernel-valikossa, rekisteröi
+se:
+
+```bash
+uv run python -m ipykernel install --user --name python-nosql --display-name "Python NoSQL (.venv)"
+```
 
 ### Tuo JSON-aineisto MongoDB:hen
 
@@ -523,8 +520,9 @@ Data Explorerissa `kaggle_books.books`-kokoelmassa näkyy aineisto.
 ### Tee analyysiharjoitukset Notebookissa
 
 Avaa [`kaggle_books_analysis.ipynb`](kaggle_books_analysis.ipynb) VS Codessa.
-Valitse Notebookin kerneliksi edellisen kohdan projektin **Python NoSQL
-(.venv)**. Suorita solut järjestyksessä ylhäältä alas. Notebook lukee
+Valitse oikeasta yläkulmasta **Select Kernel → Select Another Kernel →
+Jupyter Kernel → Python NoSQL (.venv)**. Suorita solut järjestyksessä
+ylhäältä alas. Notebook lukee
 `MONGODB_URI`- ja `MONGODB_DATABASE_ANALYSIS`-asetukset `.env`-tiedostosta eikä
 tulosta yhteysosoitetta. Se sisältää 20 harjoitusta, joissa tehdään
 PyMongo-hakuja ja aggregointeja, analysoidaan tuloksia Pandasilla ja
@@ -534,7 +532,7 @@ Jos tietokannassa ei ole aineistoa tai yhteyttä ei saada, Notebook pysähtyy
 selkeään virheeseen yhteyden alustusvaiheessa. Tarkista tällöin Atlas-yhteys ja
 aja tarvittaessa ensin `uv run kaggle_books.py`.
 
-## 11. Miten jatkaa
+## 10. Miten jatkaa
 
 - Tutustu MongoDB:n [PyMongo-dokumentaatioon](https://www.mongodb.com/docs/languages/python/pymongo-driver/current/) ja [kyselyohjeisiin](https://www.mongodb.com/docs/manual/tutorial/query-documents/).
 - Opiskele [tietomallinnusta](https://www.mongodb.com/docs/manual/data-modeling/) ja [aggregointiputkia](https://www.mongodb.com/docs/manual/aggregation/).
@@ -552,7 +550,7 @@ aja tarvittaessa ensin `uv run kaggle_books.py`.
 - [`.env.example`](.env.example) — paikallisten asetusten malli, jossa on paikkamerkit.
 - [`pyproject.toml`](pyproject.toml) — projektin metatiedot ja riippuvuusvaatimukset.
 - [`uv.lock`](uv.lock) — tarkat riippuvuusversiot toistettavia uv-asennuksia varten.
-- [`docs/images/atlas/`](docs/images/atlas/) — oppaan kuvakaappaukset Atlasin käyttöönotosta, tietokannasta, Python-yhteydestä ja tulosteista.
+- [`docs/images/atlas/`](docs/images/atlas/) — oppaan kuvakaappaukset Atlasin käyttöönotosta, tietokannoista, Python-yhteydestä ja tulosteista.
 
 ## Lisenssi
 
