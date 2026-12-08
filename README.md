@@ -48,7 +48,7 @@ Kurssipäivät ovat klo 9.00–15.00. Tauot ovat klo 10.00–10.15 ja
 | 12.20–13.30 | Itsenäinen Notebook-harjoittelu | Tee [Notebookin harjoituksia](kaggle_books_analysis.ipynb) omaan tahtiin. Tutki aineistoa PyMongo-kyselyillä ja aggregoinneilla. |
 | 13.30–13.45 | Tauko | |
 | 13.45–14.45 | Itsenäinen analyysi | Jatka Notebookin harjoituksia Pandasilla ja kuvaajilla. |
-| 14.45–15.00 | Päivän purku | Jaa yksi löydös ja yksi kysymys, kertaa opitut työvaiheet ja päätä kurssi. |
+| 14.45–15.00 | Päivän purku | Päivän purku. |
 
 ## 1. NoSQL ja SQL lyhyesti
 
