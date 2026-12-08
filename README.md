@@ -160,7 +160,7 @@ Tilin luomisen jälkeen jatka uuden Atlas-projektin luomiseen.
 
    ![Atlasin yhteysasetusten näkymä: IP-osoitteen lisääminen ja tietokantakäyttäjän luonti](docs/images/atlas/security-setup.png)
 
-   Suositeltu tapa kurssilla on sulkea Connect-ikkuna IP-osoitteen lisäämisen jälkeen ja luoda rajattu käyttäjä kohdassa **Security → Database & Network Access → Database Users → Add New Database User**. Valitse salasanatunnistautuminen ja `readWrite`-rooli vain `nosql_course`-tietokantaan. Käytä yksilöllistä salasanaa ja säilytä se turvallisesti. Jos käytät Connect-ikkunan `atlasAdmin`-pikatoimintoa, käytä sitä vain tässä erillisessä harjoitusprojektissa, äläkä missään oikeassa tai tuotantodatassa.
+   Suositeltu tapa kurssilla on sulkea Connect-ikkuna IP-osoitteen lisäämisen jälkeen ja luoda rajattu käyttäjä kohdassa **Security → Database & Network Access → Database Users → Add New Database User**. Valitse salasanatunnistautuminen ja `readWrite`-rooli `nosql_course`-tietokantaan. Jos käytät `kaggle_books.py`-tuontiskriptiä, lisää samalle käyttäjälle myös `readWrite`-rooli `kaggle_books`-tietokantaan. Käytä yksilöllistä salasanaa ja säilytä se turvallisesti. Jos käytät Connect-ikkunan `atlasAdmin`-pikatoimintoa, käytä sitä vain tässä erillisessä harjoitusprojektissa, äläkä missään oikeassa tai tuotantodatassa.
 
 ### Luo tietokanta ja kokoelma
 
@@ -177,7 +177,7 @@ Tilin luomisen jälkeen jatka uuden Atlas-projektin luomiseen.
 
    ![Luotu nosql_course.books-kokoelma, jossa ei vielä ole dokumentteja](docs/images/atlas/books-collection-empty.png)
 
-5. Lisää aineisto kokoelman **ADD DATA** -valikosta valitsemalla JSON- tai CSV-tuonti ja tiedosto [`data/books.json`](data/books.json). Atlasin valikkojen nimet voivat muuttua. Jos tuonti ei onnistu, ohita se: paikallinen Python-esimerkki lisää aineiston tietokantaan, kun yhteys on määritetty.
+5. Jätä kokoelma tyhjäksi. Tässä Data Explorer -näkymässä **ADD DATA** avaa yksittäisen dokumentin lisäyksen. Kurssin esimerkkikirjat lisätään myöhemmin paikallisella Python-ohjelmalla.
 
 ### Kopioi Python-yhteysmerkkijono
 
@@ -250,9 +250,14 @@ Lisää sitten Atlas-yhteysmerkkijono muuttujaan `MONGODB_URI`. Säilytä lainau
 ```dotenv
 MONGODB_URI="mongodb+srv://course_user:YOUR_PASSWORD@your-cluster.example.mongodb.net/?retryWrites=true&w=majority"
 MONGODB_DATABASE="nosql_course"
+MONGODB_DATABASE_ANALYSIS="kaggle_books"
 ```
 
 Jos salasanassa on esimerkiksi merkkejä `@`, `:`, `/`, `?`, `#` tai `%`, koodaa salasanan erikoismerkit URL-muotoon yhteysmerkkijonossa. Käytä pohjana Atlaksen antamaa yhteysmerkkijonoa.
+
+`MONGODB_DATABASE` on pienen kurssiesimerkin tietokanta. `MONGODB_DATABASE_ANALYSIS`
+on ison Kaggle-aineiston erillinen tietokanta. Pidä molemmat aktiivisina
+`.env`-tiedostossa, jotta eri harjoitukset eivät sekoita tietokantojaan.
 
 Git ohittaa `.env`-tiedoston. Älä koskaan lisää sitä versionhallintaan, liitä julkiseen tikettiin tai sisällytä kuvakaappaukseen. Jos tunnistetiedot paljastuvat, vaihda ne heti Atlasissa. `.env.example` sisältää vain paikkamerkkejä.
 
@@ -445,7 +450,91 @@ Käytä `books`-kokoelmaa ja esimerkkidataa. Ratkaise tehtävät Pythonilla ja k
 
 Esitä jokaisen tehtävän tuloksesta lyhyt johtopäätös. Hyvässä analyysissä ei riitä, että kysely toimii: tarkista, että tulos vastaa kysymykseen, ja kerro, mitä se tarkoittaa.
 
-## 9. Miten jatkaa
+## 9. Valmistele Jupyter Notebookin kernel
+
+Notebook-harjoitukset tarvitsevat projektin riippuvuudet. Avaa VS Coden
+terminaali siinä projektikansiossa, jossa `pyproject.toml` sijaitsee, ja
+suorita:
+
+```bash
+uv sync
+```
+
+Jos projektin ympäristö ei näy Notebookin kernel-valikossa, rekisteröi se:
+
+```bash
+uv run python -m ipykernel install --user --name python-nosql --display-name "Python NoSQL (.venv)"
+```
+
+Avaa Notebook, valitse oikeasta yläkulmasta **Select Kernel → Select Another
+Kernel → Jupyter Kernel → Python NoSQL (.venv)** ja suorita ensimmäinen
+koodisolu. Kurssikansion nimi voi olla `python-nosql-opetusmateriaalit`, mutta
+komennot ajetaan projektin sisältä — siitä kansiosta, jossa `pyproject.toml`,
+`.env` ja Notebook ovat. Kerneliksi valitaan projektin `.venv`, ei kansionimen
+mukaan muuta Python-ympäristöä.
+
+## 10. Tuo ja analysoi Kaggle-kirja-aineisto
+
+Tässä harjoituksessa käytetään samaa Atlas-klusteria kuin
+`nosql_course`-esimerkeissä, mutta luodaan sen alle **oma tietokanta**
+`kaggle_books` ja kokoelma `books`. Näin iso aineisto pysyy erillään kurssin
+pienestä `nosql_course.books`-esimerkkikokoelmasta.
+
+### Luo tietokanta ja kokoelma Atlasissa
+
+1. Avaa Atlasissa klusterin **Data Explorer**.
+2. Valitse **Create database**.
+3. Anna tietokannan nimeksi `kaggle_books` ja kokoelman nimeksi `books`, ja
+   luo tietokanta.
+4. Varmista, että Data Explorerin vasemmassa puussa näkyvät
+   `kaggle_books` → `books`. Tyhjä kokoelma on ennen tuontia normaali.
+
+### Lisää analyysin tietokanta `.env`-asetuksiin
+
+Säilytä nykyinen `MONGODB_URI` ja tavallisen harjoituksen tietokanta-asetus.
+Varmista, että `.env`-tiedostossa on myös tämä aktiivinen (ei kommentoitu)
+rivi:
+
+```dotenv
+MONGODB_DATABASE="nosql_course"
+MONGODB_DATABASE_ANALYSIS="kaggle_books"
+```
+
+`MONGODB_DATABASE_ANALYSIS`-asetusta käyttävät sekä tuontiohjelma että
+Notebook. Atlasin tietokantakäyttäjällä pitää olla `readWrite`-oikeus
+`kaggle_books`-tietokantaan. Älä kopioi `.env`-tiedoston salasanaa Notebookiin.
+
+### Tuo JSON-aineisto MongoDB:hen
+
+Projektissa oleva [`data/kaggle_books.json`](data/kaggle_books.json) sisältää
+11 127 kirjaa. Aja projektikansion terminaalissa:
+
+```bash
+uv run kaggle_books.py
+```
+
+Ohjelma käyttää `.env`-tiedoston yhteysosoitetta ja
+`MONGODB_DATABASE_ANALYSIS`-arvoa ja tuo dokumentit kokoelmaan
+`kaggle_books.books`. Se päivittää dokumentit `bookID`-kentän perusteella,
+joten ohjelman voi ajaa uudelleen lisäämättä samoja kirjoja moneen kertaan.
+Se ei muuta `nosql_course.books`-kokoelmaa. Onnistuneen tuonnin jälkeen Atlasin
+Data Explorerissa `kaggle_books.books`-kokoelmassa näkyy aineisto.
+
+### Tee analyysiharjoitukset Notebookissa
+
+Avaa [`kaggle_books_analysis.ipynb`](kaggle_books_analysis.ipynb) VS Codessa.
+Valitse Notebookin kerneliksi edellisen kohdan projektin **Python NoSQL
+(.venv)**. Suorita solut järjestyksessä ylhäältä alas. Notebook lukee
+`MONGODB_URI`- ja `MONGODB_DATABASE_ANALYSIS`-asetukset `.env`-tiedostosta eikä
+tulosta yhteysosoitetta. Se sisältää 20 harjoitusta, joissa tehdään
+PyMongo-hakuja ja aggregointeja, analysoidaan tuloksia Pandasilla ja
+visualisoidaan aineistoa. Kyselyt ovat vain lukevia eivätkä muuta tietokantaa.
+
+Jos tietokannassa ei ole aineistoa tai yhteyttä ei saada, Notebook pysähtyy
+selkeään virheeseen yhteyden alustusvaiheessa. Tarkista tällöin Atlas-yhteys ja
+aja tarvittaessa ensin `uv run kaggle_books.py`.
+
+## 11. Miten jatkaa
 
 - Tutustu MongoDB:n [PyMongo-dokumentaatioon](https://www.mongodb.com/docs/languages/python/pymongo-driver/current/) ja [kyselyohjeisiin](https://www.mongodb.com/docs/manual/tutorial/query-documents/).
 - Opiskele [tietomallinnusta](https://www.mongodb.com/docs/manual/data-modeling/) ja [aggregointiputkia](https://www.mongodb.com/docs/manual/aggregation/).
@@ -455,8 +544,11 @@ Esitä jokaisen tehtävän tuloksesta lyhyt johtopäätös. Hyvässä analyysiss
 ## Projektin tiedostot
 
 - [`app.py`](app.py) — yhteystarkistus, esimerkkidatan turvallinen lisäys ja kyselyesimerkit.
+- [`kaggle_books.py`](kaggle_books.py) — Kaggle-kirja-aineiston idempotentti tuonti MongoDB:hen.
+- [`kaggle_books_analysis.ipynb`](kaggle_books_analysis.ipynb) — 20 MongoDB- ja data-analytiikan harjoitusta.
 - [`queries.py`](queries.py) — oma PyMongo-kyselytiedosto yhteyden ja kyselyiden harjoitteluun.
-- [`data/books.json`](data/books.json) — pieni esimerkkiaineisto Atlas-tuontia tai tarkastelua varten.
+- [`data/books.json`](data/books.json) — pieni esimerkkiaineisto, jonka `app.py` lisää MongoDB:hen.
+- [`data/kaggle_books.json`](data/kaggle_books.json) — Kagglesta muunnettu kirja-aineisto.
 - [`.env.example`](.env.example) — paikallisten asetusten malli, jossa on paikkamerkit.
 - [`pyproject.toml`](pyproject.toml) — projektin metatiedot ja riippuvuusvaatimukset.
 - [`uv.lock`](uv.lock) — tarkat riippuvuusversiot toistettavia uv-asennuksia varten.
