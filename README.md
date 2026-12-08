@@ -16,7 +16,9 @@ Etene oppaassa järjestyksessä kurssin aikana tai käytä sitä myöhemmin itse
 
 ## Kurssiohjelma (2 päivää, klo 9.00–15.00)
 
-Kumpanakin päivänä on viisi tuntia kurssiaikaa; lounastauko ei sisälly siihen. Kaksi 15 minuutin taukoa sisältyvät kurssiaikaan, joten varsinaista työskentelyaikaa on päivässä 4 tuntia 30 minuuttia. Lounas on klo 11.30–12.30 ja tauot klo 10.00–10.15 sekä 13.30–13.45.
+Kurssipäivät ovat klo 9.00–15.00. Tauot ovat klo 10.00–10.15 ja
+13.30–13.45. Päivän 1 lounas on klo 11.30–12.30 ja päivän 2 lounas klo
+11.30–12.20; päivän 2 iltapäivän tauko on itsenäisen harjoittelun välissä.
 
 ### Päivä 1 — NoSQL-perusteet, Atlas ja ensimmäinen Python-yhteys
 
@@ -34,21 +36,19 @@ Kumpanakin päivänä on viisi tuntia kurssiaikaa; lounastauko ei sisälly siihe
 | 13.45–14.30 | Yhdistä Pythonilla | Suorita uv-projekti, muodosta yhteys Atlasiin ja lisää esimerkkikirjat. |
 | 14.30–15.00 | Tarkista data ja kertaa | Varmista, että kirjat näkyvät Data Explorerissa, ja kertaa päivän vaiheet. |
 
-### Päivä 2 — Kyselyt, aggregointi ja analyysiharjoitus
+### Päivä 2 — Kaggle-aineiston tuonti ja data-analyysi
 
 | Aika | Aihe | Mitä teet |
 | --- | --- | --- |
-| 9.00–9.20 | Kertaus | Kertaa dokumentit ja varmista, että Atlas-projektisi ja Python-yhteytesi toimivat. |
-| 9.20–10.00 | Kyselyiden suunnittelu | Muuta analyysikysymys suodattimiksi ja keskustele siitä, mitä kenttiä tarvitset vastaukseen. |
+| 9.00–9.20 | Kertaus ja analyysikysymykset | Kertaa dokumentit, MongoDB-yhteys ja tietokannan kyselyt. Tutustu ison kirja-aineiston tutkimuskysymyksiin. |
+| 9.20–10.00 | Luo analyysitietokanta ja tuo JSON | Luo samaan Atlas-klusteriin `kaggle_books`-tietokanta ja sen `books`-kokoelma. Tarkista `.env`-asetuksen `MONGODB_DATABASE_ANALYSIS="kaggle_books"` arvo ja tuo `data/kaggle_books.json` komennolla `uv run kaggle_books.py`. |
 | 10.00–10.15 | Tauko | |
-| 10.15–11.00 | Kyselyt Pythonilla | Hae dokumentteja, valitse kenttiä, lajittele tuloksia ja rajaa niiden määrää. |
-| 11.00–11.30 | Päivitykset ja poistot | Kokeile kirjoitustoimintoja vain kurssin testidatalla ja tarkista suodattimet ennen muutoksia. |
-| 11.30–12.30 | Lounas | |
-| 12.30–13.30 | Aggregointi analyysissä | Ryhmittele dataa, laske yhteenvetoja ja tulkitse tuloksia analyysikysymyksen kannalta. |
+| 10.15–11.30 | Notebookin ja HTML-esikatselun läpikäynti | Tutustu 20 harjoitukseen ja niiden tuloksiin. Kertaa kyselyiden suunnittelu, suodatus, projektio, lajittelu ja aggregointi sekä tulosten analysointi Pandasilla ja kuvaajilla. Keskustele päivityksistä ja poistoista turvallisesti erillisellä testidatalla; Kaggle-aineistoa käsitellään vain lukien. |
+| 11.30–12.20 | Lounas | |
+| 12.20–13.30 | Itsenäinen Notebook-harjoittelu | Tee [Notebookin harjoituksia](kaggle_books_analysis.ipynb) omaan tahtiin. Tutki aineistoa PyMongo-kyselyillä ja aggregoinneilla. |
 | 13.30–13.45 | Tauko | |
-| 13.45–14.15 | Kyselytulokset ja CSV | Käsittele tuloksia Pythonissa ja harjoittele niiden vientiä CSV-tiedostoon. |
-| 14.15–14.50 | Itsenäinen analyysiharjoitus | Vastaa alla oleviin kirjakokoelman analyysikysymyksiin. |
-| 14.50–15.00 | Yhteenveto ja jatko | Käy löydökset läpi, kertaa turvalliset tietokantatavat ja valitse seuraavat opiskelun aiheet. |
+| 13.45–14.45 | Itsenäinen analyysi ja tulkinta | Jatka Notebookin harjoituksia Pandasilla ja kuvaajilla. Vie haluamasi yhteenveto CSV:ksi ja perustele johtopäätökset aineiston avulla. |
+| 14.45–15.00 | Päivän purku | Jaa yksi löydös ja yksi kysymys, kertaa opitut työvaiheet ja päätä kurssi. |
 
 ## 1. NoSQL ja SQL lyhyesti
 
